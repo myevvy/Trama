@@ -1,0 +1,85 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  ci-frontend:
+    name: Build & Check (frontend)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Instalar dependências
+        if: hashFiles('frontend/package-lock.json') != ''
+        run: npm ci
+
+      - name: Rodar lint (se configurado)
+        if: hashFiles('frontend/package-lock.json') != ''
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.lint ? 0 : 1)"; then
+            npm run lint
+          else
+            echo "Script 'lint' não configurado no frontend/package.json, pulando..."
+          fi
+
+      - name: Rodar build
+        if: hashFiles('frontend/package-lock.json') != ''
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.build ? 0 : 1)"; then
+            npm run build
+          else
+            echo "Script 'build' não configurado no frontend/package.json, pulando..."
+          fi
+
+  ci-backend:
+    name: Build & Check (backend)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: backend/package-lock.json
+
+      - name: Instalar dependências
+        if: hashFiles('backend/package-lock.json') != ''
+        run: npm ci
+
+      - name: Rodar lint (se configurado)
+        if: hashFiles('backend/package-lock.json') != ''
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.lint ? 0 : 1)"; then
+            npm run lint
+          else
+            echo "Script 'lint' não configurado no backend/package.json, pulando..."
+          fi
+
+      - name: Rodar build (se configurado)
+        if: hashFiles('backend/package-lock.json') != ''
+        run: |
+          if node -e "const p=require('./package.json'); process.exit(p.scripts && p.scripts.build ? 0 : 1)"; then
+            npm run build
+          else
+            echo "Script 'build' não configurado no backend/package.json, pulando..."
+          fi
