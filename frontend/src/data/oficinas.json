@@ -231,5 +231,16 @@
     "lng": -46.680734,
     "contato": "(11) 91638-2404",
     "site": "https://site.alemdaruaatelier.com.br/"
+  },
+  {
+    "id": "atelie-novo",
+    "nomeAtelie": "Ateliê Novo",
+    "categoria": "ceramica",
+    "endereco": "R. Emílio Mallet, 745 - Vila Gomes Cardim, São Paulo - SP",
+    "cep": "03320000",
+    "pontoReferencia": "Proximo ao colégio Objetivo",
+    "ativo": true,
+    "lat": -23.5467484,
+    "lng": -46.5664696
   }
 ]

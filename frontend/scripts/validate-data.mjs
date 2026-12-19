@@ -55,9 +55,11 @@ if (!Array.isArray(workshops)) {
     }
     const hasLat = typeof workshop.lat === "number" && Number.isFinite(workshop.lat);
     const hasLng = typeof workshop.lng === "number" && Number.isFinite(workshop.lng);
-    const coordinatesAreNull = workshop.lat === null && workshop.lng === null;
+    const coordinatesAreNull =
+      (workshop.lat === null && workshop.lng === null) ||
+      (workshop.lat === undefined && workshop.lng === undefined);
     if (!coordinatesAreNull && !(hasLat && hasLng)) {
-      errors.push(`${label}: latitude e longitude devem ser números válidos ou ambos nulos.`);
+      errors.push(`${label}: latitude e longitude devem estar ambas ausentes, ser ambas nulas ou números válidos.`);
     }
     if (
       hasLat &&
