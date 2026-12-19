@@ -12,6 +12,9 @@ on:
     - cron: "0 12 * * 1"
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   audit-frontend:
     name: npm audit (frontend)

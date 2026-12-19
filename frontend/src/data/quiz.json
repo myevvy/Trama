@@ -1,0 +1,234 @@
+{
+  "perguntas": [
+    {
+      "id": "material",
+      "texto": "Qual material chama mais a sua atenção?",
+      "opcoes": [
+        {
+          "id": "barro",
+          "titulo": "Barro e formas",
+          "descricao": "Gosto de modelar algo com as mãos.",
+          "icone": "hand",
+          "pontos": { "ceramica": 3, "macrame": 1 }
+        },
+        {
+          "id": "fios",
+          "titulo": "Fios e linhas",
+          "descricao": "Adoro uma boa trama de linhas.",
+          "icone": "heart",
+          "pontos": { "croche": 3, "trico": 3, "bordado": 2, "macrame": 2 }
+        },
+        {
+          "id": "tecidos",
+          "titulo": "Tecidos e cores",
+          "descricao": "Quero transformar e personalizar tecidos.",
+          "icone": "palette",
+          "pontos": { "bordado": 3, "costura-criativa": 3, "pintura-em-tecido": 3 }
+        },
+        {
+          "id": "madeira",
+          "titulo": "Madeira e ferramentas",
+          "descricao": "Prefiro construir algo resistente.",
+          "icone": "scissors",
+          "pontos": { "marcenaria": 3, "ceramica": 1, "macrame": 1 }
+        }
+      ]
+    },
+    {
+      "id": "ritmo",
+      "texto": "Qual é o seu ritmo ideal?",
+      "opcoes": [
+        {
+          "id": "calmo",
+          "titulo": "Calmo e relaxante",
+          "descricao": "Quero desacelerar e fazer com tranquilidade.",
+          "icone": "heart",
+          "pontos": { "bordado": 2, "trico": 2, "macrame": 2 }
+        },
+        {
+          "id": "maos",
+          "titulo": "Mão na massa",
+          "descricao": "Gosto de sentir o material e me envolver.",
+          "icone": "hand",
+          "pontos": { "ceramica": 3, "croche": 2, "marcenaria": 2 }
+        },
+        {
+          "id": "rapido",
+          "titulo": "Rápido, com resultado logo",
+          "descricao": "Quero ver a peça pronta em poucas aulas.",
+          "icone": "sparkles",
+          "pontos": { "pintura-em-tecido": 3, "costura-criativa": 2, "croche": 1 }
+        },
+        {
+          "id": "detalhista",
+          "titulo": "Detalhista e cuidadoso",
+          "descricao": "Curto capricho, precisão e cada detalhe.",
+          "icone": "scissors",
+          "pontos": { "bordado": 3, "trico": 2, "marcenaria": 1 }
+        }
+      ]
+    },
+    {
+      "id": "criar",
+      "texto": "O que você gostaria de criar?",
+      "opcoes": [
+        {
+          "id": "casa",
+          "titulo": "Algo para a casa",
+          "descricao": "Uma peça útil que também decora.",
+          "icone": "sparkles",
+          "pontos": { "ceramica": 3, "macrame": 2, "marcenaria": 2 }
+        },
+        {
+          "id": "vestir",
+          "titulo": "Algo para vestir",
+          "descricao": "Uma peça confortável, feita por mim.",
+          "icone": "heart",
+          "pontos": { "trico": 3, "croche": 2, "costura-criativa": 2 }
+        },
+        {
+          "id": "presente",
+          "titulo": "Um presente especial",
+          "descricao": "Quero fazer algo único para alguém.",
+          "icone": "palette",
+          "pontos": { "bordado": 2, "pintura-em-tecido": 2, "ceramica": 1 }
+        },
+        {
+          "id": "organizar",
+          "titulo": "Organizar e transformar",
+          "descricao": "Quero dar nova vida a materiais e espaços.",
+          "icone": "scissors",
+          "pontos": { "costura-criativa": 3, "marcenaria": 2, "macrame": 2 }
+        }
+      ]
+    },
+    {
+      "id": "ferramentas",
+      "texto": "Com quais ferramentas você tem vontade de trabalhar?",
+      "opcoes": [
+        {
+          "id": "agulhas",
+          "titulo": "Agulhas e fios",
+          "descricao": "Gosto de acompanhar ponto por ponto.",
+          "icone": "heart",
+          "pontos": { "croche": 3, "trico": 3, "bordado": 2 }
+        },
+        {
+          "id": "pincel",
+          "titulo": "Pincéis e tintas",
+          "descricao": "Quero brincar com cores e estampas.",
+          "icone": "palette",
+          "pontos": { "pintura-em-tecido": 3, "ceramica": 1 }
+        },
+        {
+          "id": "ferramentas",
+          "titulo": "Ferramentas de construção",
+          "descricao": "Quero medir, cortar e montar.",
+          "icone": "scissors",
+          "pontos": { "marcenaria": 3, "costura-criativa": 1 }
+        },
+        {
+          "id": "maos-livres",
+          "titulo": "Só as mãos e o material",
+          "descricao": "Prefiro experimentar sem muitos instrumentos.",
+          "icone": "hand",
+          "pontos": { "ceramica": 2, "macrame": 3, "bordado": 1 }
+        }
+      ]
+    },
+    {
+      "id": "inspiracao",
+      "texto": "Que tipo de detalhe mais inspira você?",
+      "opcoes": [
+        {
+          "id": "texturas",
+          "titulo": "Texturas e volumes",
+          "descricao": "Superfícies que dá vontade de tocar.",
+          "icone": "hand",
+          "pontos": { "ceramica": 3, "macrame": 2, "croche": 1 }
+        },
+        {
+          "id": "padroes",
+          "titulo": "Padrões e pontos",
+          "descricao": "Desenhos que aparecem fio a fio.",
+          "icone": "heart",
+          "pontos": { "bordado": 3, "trico": 2, "croche": 2 }
+        },
+        {
+          "id": "cores",
+          "titulo": "Cores e estampas",
+          "descricao": "Combinações que deixam tudo mais alegre.",
+          "icone": "palette",
+          "pontos": { "pintura-em-tecido": 3, "costura-criativa": 2, "ceramica": 1 }
+        },
+        {
+          "id": "encaixes",
+          "titulo": "Estruturas e encaixes",
+          "descricao": "Peças que se juntam e ganham forma.",
+          "icone": "scissors",
+          "pontos": { "marcenaria": 3, "costura-criativa": 2, "macrame": 1 }
+        }
+      ]
+    }
+  ],
+  "resultados": [
+    {
+      "categoria": "ceramica",
+      "titulo": "Você combina com Cerâmica",
+      "descricao": "Você gosta de colocar a mão na massa e criar peças com forma e personalidade. Na cerâmica, o barro pode virar um objeto útil ou decorativo, sempre com o seu jeito.",
+      "etiquetas": ["Mão na massa", "Peças para casa", "Ritmo calmo"]
+    },
+    {
+      "categoria": "croche",
+      "titulo": "Você combina com Crochê",
+      "descricao": "Você se conecta com fios, pontos e possibilidades. O crochê permite criar acessórios e objetos no seu ritmo, um ponto de cada vez.",
+      "etiquetas": ["Fios e linhas", "Criatividade", "Feito ponto a ponto"]
+    },
+    {
+      "categoria": "trico",
+      "titulo": "Você combina com Tricô",
+      "descricao": "Você aprecia um processo tranquilo e cuidadoso. No tricô, agulhas e fios se transformam em peças aconchegantes, ponto por ponto.",
+      "etiquetas": ["Ritmo tranquilo", "Fios e linhas", "Aconchego"]
+    },
+    {
+      "categoria": "bordado",
+      "titulo": "Você combina com Bordado",
+      "descricao": "Você tem olhar para detalhes e gosta de ver desenhos nascerem aos poucos. Com agulha e linha, cada ponto deixa uma marca só sua.",
+      "etiquetas": ["Olhar atento", "Linhas e tecidos", "Detalhes"]
+    },
+    {
+      "categoria": "costura-criativa",
+      "titulo": "Você combina com Costura criativa",
+      "descricao": "Você gosta de combinar materiais e dar nova forma aos tecidos. A costura criativa abre espaço para fazer peças úteis, coloridas e cheias de personalidade.",
+      "etiquetas": ["Transformação", "Tecidos e cores", "Peças únicas"]
+    },
+    {
+      "categoria": "marcenaria",
+      "titulo": "Você combina com Marcenaria",
+      "descricao": "Você gosta de construir e acompanhar uma ideia tomando forma. Na marcenaria, medidas, ferramentas e madeira se encontram para criar peças duradouras.",
+      "etiquetas": ["Construção", "Madeira e ferramentas", "Mão na massa"]
+    },
+    {
+      "categoria": "pintura-em-tecido",
+      "titulo": "Você combina com Pintura em tecido",
+      "descricao": "Você se inspira em cores, estampas e resultados visíveis. A pintura em tecido é um convite para personalizar peças com desenhos feitos à mão.",
+      "etiquetas": ["Cores e estampas", "Expressão", "Resultado visível"]
+    },
+    {
+      "categoria": "macrame",
+      "titulo": "Você combina com Macramê",
+      "descricao": "Você gosta de explorar texturas e criar com as mãos. No macramê, nós e fios formam tramas decorativas em um ritmo gostoso de acompanhar.",
+      "etiquetas": ["Nós e tramas", "Texturas", "Feito à mão"]
+    }
+  ],
+  "prioridade": [
+    "ceramica",
+    "croche",
+    "trico",
+    "bordado",
+    "costura-criativa",
+    "marcenaria",
+    "pintura-em-tecido",
+    "macrame"
+  ]
+}

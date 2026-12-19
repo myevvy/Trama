@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://myevvy.github.io/Trama/sitemap.xml
