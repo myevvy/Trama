@@ -5,6 +5,7 @@ on:
     branches: [main]
     paths:
       - "frontend/package*.json"
+      - "backend/package*.json"
       - ".github/workflows/security-audit.yml"
   schedule:
     # Roda toda segunda-feira às 09:00 no horário de Brasília (12:00 UTC)
@@ -12,20 +13,40 @@ on:
   workflow_dispatch:
 
 jobs:
-  audit:
-    name: npm audit
+  audit-frontend:
+    name: npm audit (frontend)
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: frontend
     steps:
       - name: Checkout código
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version: "22"
 
-      - name: Rodar npm audit
+      - name: Rodar npm audit no frontend
+        if: hashFiles('frontend/package-lock.json') != ''
+        run: npm audit --audit-level=high
+
+  audit-backend:
+    name: npm audit (backend)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+
+      - name: Rodar npm audit no backend
+        if: hashFiles('backend/package-lock.json') != ''
         run: npm audit --audit-level=high
