@@ -2,7 +2,8 @@ import { lazy, Suspense } from "react";
 import { ArrowUpRight, MapPin, MapPinned, Navigation, Sparkles } from "lucide-react";
 import { getCategoryLabel } from "../data/categories";
 import { formatDistance } from "../lib/distance";
-import type { Coordinates, Workshop } from "../types";
+import { getGoogleMapsDirectionsUrl } from "../lib/directions";
+import type { Coordinates } from "../types";
 import type { WorkshopSearchResult } from "../lib/workshops";
 
 const WorkshopMap = lazy(() => import("./WorkshopMap"));
@@ -13,23 +14,6 @@ interface WorkshopCardProps {
   mapOpen: boolean;
   origin: Coordinates | null;
   onToggleMap: () => void;
-}
-
-function getDirectionsUrl(workshop: Workshop, origin: Coordinates | null): string {
-  const url = new URL("https://www.openstreetmap.org/directions");
-  if (workshop.lat !== null && workshop.lng !== null) {
-    const route = [
-      ...(origin ? [`${origin.lat},${origin.lng}`] : []),
-      `${workshop.lat},${workshop.lng}`,
-    ].join(";");
-    url.searchParams.set("engine", "fossgis_osrm_car");
-    url.searchParams.set("route", route);
-  } else {
-    const searchUrl = new URL("https://www.openstreetmap.org/search");
-    searchUrl.searchParams.set("query", `${workshop.endereco}, ${workshop.cep}`);
-    return searchUrl.toString();
-  }
-  return url.toString();
 }
 
 function getSafeWebsiteUrl(value: string | undefined): string | null {
@@ -107,19 +91,19 @@ export default function WorkshopCard({
           </button>
           <a
             className="text-link"
-            href={getDirectionsUrl(workshop, origin)}
+            href={getGoogleMapsDirectionsUrl(workshop, origin)}
             target="_blank"
-            rel="noreferrer"
-            aria-label={`Como chegar a ${workshop.nomeAtelie} (abre em nova aba)`}
+            rel="noopener noreferrer"
+            aria-label={`Ver rota para ${workshop.nomeAtelie} no Google Maps (abre em nova aba)`}
           >
-            Como chegar <ArrowUpRight size={14} aria-hidden="true" />
+            Rota no Google Maps <ArrowUpRight size={14} aria-hidden="true" />
           </a>
           {websiteUrl && (
             <a
               className="website-link"
               href={websiteUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               aria-label={`Visitar o site de ${workshop.nomeAtelie} (abre em nova aba)`}
             >
               Site <ArrowUpRight size={14} aria-hidden="true" />

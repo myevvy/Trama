@@ -8,7 +8,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run && node --test scripts/geocode-workshops.test.mjs",
+    "geocode:workshops": "node scripts/geocode-workshops.mjs",
     "validate:data": "node scripts/validate-data.mjs"
   },
   "dependencies": {
