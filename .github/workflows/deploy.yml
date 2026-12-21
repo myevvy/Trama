@@ -65,7 +65,7 @@ jobs:
           enablement: true
 
       - name: Enviar artefato do GitHub Pages
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: frontend/dist
 
