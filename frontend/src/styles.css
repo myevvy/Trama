@@ -27,6 +27,65 @@ html {
   scroll-padding-top: 5.5rem;
 }
 
+html[data-font-scale="large"] {
+  font-size: 112.5%;
+}
+
+html[data-font-scale="larger"] {
+  font-size: 125%;
+}
+
+html[data-high-contrast="true"] {
+  color-scheme: light;
+  --cream: #fff;
+  --paper: #fff;
+  --blue: #fff;
+  --blue-light: #fff;
+  --blue-deep: #000;
+  --brown: #000;
+  --brown-soft: #000;
+  --clay: #000;
+  --sand: #fff;
+  --line: #000;
+  color: #000;
+  background: #fff;
+}
+
+html[data-reading-mode="true"] body {
+  line-height: 1.8;
+}
+
+html[data-reading-mode="true"] .page-shell {
+  width: min(56rem, calc(100% - 2.5rem));
+}
+
+html[data-reading-mode="true"] .hero-grid,
+html[data-reading-mode="true"] .about-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+html[data-reading-mode="true"] .hero-section {
+  min-height: auto;
+  padding-block: 2rem;
+}
+
+html[data-reading-mode="true"] .home-carousel,
+html[data-reading-mode="true"] .category-ribbon,
+html[data-reading-mode="true"] .scroll-cue,
+html[data-reading-mode="true"] .workshop-card-art {
+  display: none;
+}
+
+html[data-reading-mode="true"] .workshop-grid {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 50rem;
+  margin-inline: auto;
+}
+
+html[data-reading-mode="true"] p {
+  line-height: 1.85;
+}
+
 body {
   min-width: 320px;
   margin: 0;
@@ -237,6 +296,10 @@ h3 {
   backdrop-filter: blur(12px);
 }
 
+html[data-high-contrast="true"] .site-header {
+  background: rgb(255 255 255 / 98%);
+}
+
 .header-inner {
   display: flex;
   width: min(1120px, calc(100% - 2.5rem));
@@ -315,6 +378,93 @@ h3 {
 .primary-navigation > a.is-active::after,
 .primary-navigation > a:not(.button):hover::after {
   transform: scaleX(1);
+}
+
+.accessibility-toggle {
+  min-height: 2.65rem;
+  padding-inline: 0.8rem;
+  white-space: nowrap;
+}
+
+.accessibility-panel {
+  position: absolute;
+  z-index: 12;
+  top: calc(100% + 0.5rem);
+  right: max(1rem, calc((100vw - 1120px) / 2));
+  display: grid;
+  width: min(21rem, calc(100vw - 2rem));
+  gap: 0.85rem;
+  padding: 1rem;
+  border: 2px solid var(--brown);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--brown);
+  box-shadow: 0 12px 28px rgb(52 33 27 / 15%);
+}
+
+.accessibility-panel[hidden] {
+  display: none;
+}
+
+.accessibility-panel > .eyebrow {
+  margin-bottom: 0;
+}
+
+.accessibility-font-controls {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.accessibility-font-controls legend {
+  grid-column: 1 / -1;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.accessibility-font-controls button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  border: 1px solid var(--brown);
+  border-radius: 0.6rem;
+  background: var(--paper);
+  color: var(--brown);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.accessibility-switch {
+  display: flex;
+  min-height: 2.75rem;
+  align-items: center;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.accessibility-switch input {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--brown);
+}
+
+.vlibras-control {
+  display: grid;
+  gap: 0.4rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+}
+
+.vlibras-control .button {
+  width: 100%;
+}
+
+.vlibras-control p {
+  margin: 0;
+  color: var(--brown-soft);
+  font-size: 0.85rem;
 }
 
 .header-cta {
@@ -396,6 +546,13 @@ h3 {
   border-radius: inherit;
   object-fit: cover;
   animation: carousel-fade-in 500ms ease;
+}
+
+.carousel-toggle {
+  display: flex;
+  min-height: 2.75rem;
+  margin: 0.55rem auto 0;
+  text-align: center;
 }
 
 @keyframes carousel-fade-in {
@@ -605,6 +762,10 @@ h3 {
 
 .input-wrap input::placeholder {
   color: #8c756a;
+}
+
+html[data-high-contrast="true"] .input-wrap input::placeholder {
+  color: #000;
 }
 
 .input-wrap:focus-within input:focus-visible {
@@ -1393,6 +1554,17 @@ h3 {
     padding: 0.85rem 0.25rem;
   }
 
+  .accessibility-toggle {
+    margin-top: 0.35rem;
+  }
+
+  .accessibility-panel {
+    position: static;
+    width: 100%;
+    margin-top: 0.75rem;
+    box-shadow: none;
+  }
+
   .primary-navigation > a:not(.button)::after {
     right: auto;
     width: 7rem;
@@ -1695,4 +1867,13 @@ h3 {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+html[data-reduced-motion="true"] *,
+html[data-reduced-motion="true"] *::before,
+html[data-reduced-motion="true"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
 }

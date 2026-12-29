@@ -9,6 +9,7 @@ Site publicado: [orange-island-04a398110.3.azurestaticapps.net](https://orange-i
 - Busca de oficinas por categoria, CEP e nome, com ordenação por distância aproximada.
 - Mapas OpenStreetMap carregados somente quando solicitados.
 - Quiz acessível de cinco perguntas, com pontuação e textos editáveis em JSON.
+- Opções de acessibilidade para ampliar o texto, ativar alto contraste, usar modo leitura, reduzir movimentos, pausar o carrossel e ativar o VLibras sob demanda.
 - Seções informativas e navegação responsiva.
 - Aplicação React + Vite, sem banco de dados. No Azure Static Web Apps Free, uma Azure Function consulta ViaCEP e o navegador consulta Nominatim para obter as coordenadas; o Trama não armazena o CEP.
 
