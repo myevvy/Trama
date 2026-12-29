@@ -53,7 +53,6 @@ export function isSaoPauloCapitalCep(cep: string): boolean {
 }
 
 interface ViaCepResponse {
-  erro?: boolean;
   logradouro?: string;
   bairro?: string;
   localidade?: string;
@@ -106,15 +105,17 @@ export async function lookupCepCoordinates(
   } else {
     requestSignal?.addEventListener("abort", abortRequest, { once: true });
   }
-  const timeout = setTimeout(() => controller.abort(), 3_000);
+  const timeout = setTimeout(() => controller.abort(), 8_000);
 
   try {
     let addressResponse: Response;
     try {
-      addressResponse = await fetcher(
-        `https://viacep.com.br/ws/${validation.digits}/json/`,
-        { signal: controller.signal },
-      );
+      addressResponse = await fetcher("/api/cep", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ cep: validation.digits }),
+        signal: controller.signal,
+      });
     } catch (error) {
       throw new GeocodingError(
         error instanceof Error && error.name === "AbortError"
@@ -123,6 +124,15 @@ export async function lookupCepCoordinates(
       );
     }
 
+    if (addressResponse.status === 404) {
+      try {
+        const errorResponse = (await addressResponse.json()) as { error?: string };
+        if (errorResponse.error === "CEP_NOT_FOUND") throw new CepNotFoundError();
+      } catch (error) {
+        if (error instanceof CepNotFoundError) throw error;
+      }
+      throw new GeocodingError("O serviço de CEP está indisponível.");
+    }
     if (!addressResponse.ok) throw new GeocodingError("O serviço de CEP está indisponível.");
 
     let address: ViaCepResponse;
@@ -131,8 +141,6 @@ export async function lookupCepCoordinates(
     } catch {
       throw new GeocodingError("O serviço de CEP retornou uma resposta inválida.");
     }
-
-    if (address.erro) throw new CepNotFoundError();
 
     const nominatimUrl = new URL("https://nominatim.openstreetmap.org/search");
     const nominatimParams = new URLSearchParams({

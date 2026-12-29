@@ -289,7 +289,7 @@ export default function App() {
                   </div>
                   <p className="privacy-note" id="cep-privacy">
                     <LockKeyhole size={14} aria-hidden="true" />
-                    Ao calcular, consultamos ViaCEP e Nominatim. A Trama não armazena seu CEP.
+                    Ao calcular, enviamos o CEP à API da Trama no Azure para consultar o ViaCEP; a busca no mapa é feita pelo navegador no Nominatim. A Trama não armazena seu CEP.
                   </p>
                   <p
                     className={`form-feedback${outsideCoverage ? " is-warning" : ""}`}
@@ -495,7 +495,7 @@ export default function App() {
           </div>
           <div className="footer-bottom">
             <span>© {new Date().getFullYear()} Trama · Oficinas de artesanato em São Paulo</span>
-            <span>CEP consultado via ViaCEP e Nominatim · Mapas © colaboradores do OpenStreetMap · CEP não armazenado pela Trama</span>
+            <span>CEP consultado pela API da Trama via ViaCEP e localização via Nominatim · Mapas © colaboradores do OpenStreetMap · CEP não armazenado pela Trama</span>
           </div>
         </div>
       </footer>

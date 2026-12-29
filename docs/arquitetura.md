@@ -1,6 +1,6 @@
 # Arquitetura
 
-O Trama é uma aplicação estática construída com React, TypeScript e Vite, publicada no GitHub Pages. O catálogo de oficinas fica em `frontend/src/data/oficinas.json`; não há banco de dados nem API de aplicação. Ao solicitar distância, o navegador consulta ViaCEP e Nominatim; o Trama não armazena o CEP.
+O Trama é uma aplicação React, TypeScript e Vite publicada como conteúdo estático no Azure Static Web Apps Free. Não há banco de dados. A API gerenciada do Static Web Apps consulta o ViaCEP; o navegador consulta o Nominatim para obter as coordenadas. O CEP é enviado à API do Trama durante a solicitação, mas não é armazenado.
 
 ## Estrutura
 
@@ -10,6 +10,8 @@ O Trama é uma aplicação estática construída com React, TypeScript e Vite, p
 - `frontend/src/data/quiz.json`: cinco perguntas, quatro opções por pergunta, pesos, textos de resultado e prioridade de desempate.
 - `frontend/src/lib/`: validação e consulta de CEP, cálculo Haversine, filtragem/ordenação e pontuação do quiz.
 - `frontend/src/components/WorkshopMap.tsx`: mapa Leaflet carregado sob demanda ao abrir um cartão.
+- `api/src/functions/cep.js`: função HTTP `/api/cep` do Azure Static Web Apps; consulta o ViaCEP sem persistir o CEP.
+- `frontend/public/staticwebapp.config.json`: configura o runtime Node.js 22 da API gerenciada.
 - `frontend/scripts/geocode-workshops.mjs`: geocodifica oficinas que ainda não têm coordenadas, usando Nominatim.
 - `frontend/scripts/validate-data.mjs`: valida o catálogo, CEPs, coordenadas e caminhos possíveis do quiz.
 - `.github/workflows/deploy.yml`: geocodifica, valida, testa, compila e publica no Azure Static Web Apps.
@@ -35,20 +37,20 @@ npm run validate:data
 
 O script identifica a aplicação no header `User-Agent`, não envia uma chave e grava os resultados no catálogo para não repetir as consultas. O serviço público Nominatim não tem SLA; siga a [política de uso](https://operations.osmfoundation.org/policies/nominatim/), que limita o uso e pode mudar. Não use o script para geocodificação em massa.
 
-## Publicação no GitHub Pages
+## Publicação no Azure Static Web Apps Free
 
-1. No repositório GitHub, abra **Settings → Pages** e selecione **GitHub Actions** como fonte de build e implantação.
-2. Em **Settings → Actions → General → Workflow permissions**, permita acesso de leitura e gravação ao conteúdo. O workflow grava no catálogo as coordenadas calculadas; regras de proteção de `main` também precisam permitir esse push automatizado.
-3. Faça merge ou push em `main`. O workflow `.github/workflows/deploy.yml` geocodifica registros pendentes, salva as coordenadas e publica o build de `frontend/dist`.
-4. A URL pública terá o formato `https://myevvy.github.io/Trama/`.
+1. No Portal Azure, crie um recurso **Static Web App** e selecione o plano **Free**. Não crie recursos adicionais pagos; a conta Azure for Students pode ter créditos, mas recursos pagos podem consumi-los.
+2. No repositório GitHub, abra **Settings → Secrets and variables → Actions → New repository secret** e crie `AZURE_STATIC_WEB_APPS_API_TOKEN` com o token de implantação disponível no recurso Static Web App.
+3. Faça merge ou push em `main`. O workflow `.github/workflows/deploy.yml` publica `frontend/dist` e a função `/api/cep`. O deploy exige o segredo acima.
+4. O plano Free inclui hospedagem e APIs gerenciadas, com limites de uso. A cota publicada inclui 100 GB de banda por mês e 250 MB por ambiente; se a cota de hospedagem for excedida, o site gratuito deixa de ser servido, sem cobrança de excedente. Confira as [cotas atuais](https://learn.microsoft.com/en-us/azure/static-web-apps/quotas) antes de publicar.
+
+A API gerenciada executa Azure Functions no plano Consumption. A franquia gratuita publicada é de até 1 milhão de execuções e 400.000 GB-s por mês, compartilhada com as outras Functions da assinatura; o excedente pode gerar cobrança ou consumir créditos Azure. Cada consulta ao CEP chama a função uma vez. O endpoint é público, então tráfego automatizado pode elevar o uso; acompanhe o consumo. Não é possível garantir custo zero em qualquer cenário da conta: selecione explicitamente o plano Free e não adicione outros serviços nem mude para Standard. A execução do workflow também está sujeita às cotas do GitHub Actions.
 
 O mapa e a geocodificação usam serviços do OpenStreetMap, com atribuição no mapa. Consulte e respeite a [política de uso do Nominatim](https://operations.osmfoundation.org/policies/nominatim/). As coordenadas persistidas no JSON servem como cache e evitam consultas repetidas.
 
-O GitHub Pages não exige um deployment token do Azure. Para uso gratuito, confirme que o repositório e o plano da conta atendem aos [limites do GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits) e do GitHub Actions.
-
 ## Busca e privacidade
 
-As oficinas são filtradas, ordenadas e exibidas no navegador. O CEP digitado não é persistido nem enviado a um servidor Trama. Somente quando a pessoa solicita o cálculo, o navegador consulta ViaCEP e Nominatim para obter as coordenadas do CEP, respeitando o intervalo mínimo do Nominatim; o CEP e a localização ficam apenas no estado temporário da página. Se a geocodificação falhar, a lista continua disponível sem distâncias.
+As oficinas são filtradas, ordenadas e exibidas no navegador. Somente quando a pessoa solicita o cálculo, o navegador envia o CEP à função `/api/cep` para consulta ao ViaCEP e usa a resposta para consultar o Nominatim; o CEP e a localização ficam apenas no estado temporário da página e não são gravados pela Trama. A resposta da API não é armazenada em cache. Se a geocodificação falhar, a lista continua disponível sem distâncias.
 
 Distâncias são aproximadas em linha reta (Haversine). Os mapas usam tiles do OpenStreetMap e exibem a atribuição exigida pelo provedor.
 
@@ -70,3 +72,5 @@ npm run geocode:workshops
 npm run validate:data
 npm run build
 ```
+
+Para testar a API localmente, rode `npm ci --prefix api` e `npm --prefix api test`. Para executar frontend e API integrados localmente, use o [Azure Static Web Apps CLI](https://learn.microsoft.com/en-us/azure/static-web-apps/local-development); o Vite sozinho não fornece a rota `/api/cep`.
