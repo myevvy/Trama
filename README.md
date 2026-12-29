@@ -2,6 +2,8 @@
 
 Site responsivo para encontrar oficinas de artesanato em São Paulo, conhecer o trabalho artesanal e descobrir uma sugestão de atividade por meio de um quiz.
 
+Site publicado: [orange-island-04a398110.3.azurestaticapps.net](https://orange-island-04a398110.3.azurestaticapps.net/)
+
 ## Funcionalidades
 
 - Busca de oficinas por categoria, CEP e nome, com ordenação por distância aproximada.
