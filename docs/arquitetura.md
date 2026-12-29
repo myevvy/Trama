@@ -9,7 +9,7 @@ O Trama é uma aplicação React, TypeScript e Vite publicada como conteúdo est
 - `frontend/src/data/atelies.csv`: arquivo de origem recebido.
 - `frontend/src/data/quiz.json`: cinco perguntas, quatro opções por pergunta, pesos, textos de resultado e prioridade de desempate.
 - `frontend/src/lib/`: validação e consulta de CEP, cálculo Haversine, filtragem/ordenação e pontuação do quiz.
-- `frontend/src/components/WorkshopMap.tsx`: mapa Leaflet carregado sob demanda ao abrir um cartão.
+- `frontend/src/components/WorkshopMap.tsx`: mapa oficial do OpenStreetMap incorporado sob demanda ao abrir um cartão.
 - `api/src/functions/cep.js`: função HTTP `/api/cep` do Azure Static Web Apps; consulta o ViaCEP sem persistir o CEP.
 - `frontend/public/staticwebapp.config.json`: configura o runtime Node.js 22 da API gerenciada.
 - `frontend/scripts/geocode-workshops.mjs`: geocodifica oficinas que ainda não têm coordenadas, usando Nominatim.
@@ -46,13 +46,13 @@ O script identifica a aplicação no header `User-Agent`, não envia uma chave e
 
 A API gerenciada executa Azure Functions no plano Consumption. A franquia gratuita publicada é de até 1 milhão de execuções e 400.000 GB-s por mês, compartilhada com as outras Functions da assinatura; o excedente pode gerar cobrança ou consumir créditos Azure. Cada consulta ao CEP chama a função uma vez. O endpoint é público, então tráfego automatizado pode elevar o uso; acompanhe o consumo. Não é possível garantir custo zero em qualquer cenário da conta: selecione explicitamente o plano Free e não adicione outros serviços nem mude para Standard. A execução do workflow também está sujeita às cotas do GitHub Actions.
 
-O mapa e a geocodificação usam serviços do OpenStreetMap, com atribuição no mapa. Consulte e respeite a [política de uso do Nominatim](https://operations.osmfoundation.org/policies/nominatim/). As coordenadas persistidas no JSON servem como cache e evitam consultas repetidas.
+O mapa é incorporado pela página oficial `https://www.openstreetmap.org/export/embed.html` somente quando a pessoa abre um cartão; o navegador carrega os tiles dentro do contexto do OpenStreetMap, em vez de a Trama solicitá-los diretamente. O embed recebe somente as coordenadas públicas do ateliê, não o CEP informado. A disponibilidade continua dependente do OpenStreetMap; consulte a [política de uso dos tiles](https://operations.osmfoundation.org/policies/tiles/) e a [política do Nominatim](https://operations.osmfoundation.org/policies/nominatim/). As coordenadas persistidas no JSON servem como cache e evitam consultas repetidas.
 
 ## Busca e privacidade
 
 As oficinas são filtradas, ordenadas e exibidas no navegador. Somente quando a pessoa solicita o cálculo, o navegador envia o CEP à função `/api/cep` para consulta ao ViaCEP e usa a resposta para consultar o Nominatim; o CEP e a localização ficam apenas no estado temporário da página e não são gravados pela Trama. A resposta da API não é armazenada em cache. Se a geocodificação falhar, a lista continua disponível sem distâncias.
 
-Distâncias são aproximadas em linha reta (Haversine). Os mapas usam tiles do OpenStreetMap e exibem a atribuição exigida pelo provedor.
+Distâncias são aproximadas em linha reta (Haversine). Os mapas usam o embed oficial do OpenStreetMap.
 
 O link "Rota no Google Maps" abre uma URL externa de direções quando a pessoa clica. Se ela informou um CEP, suas coordenadas são enviadas como origem; o destino usa as coordenadas da oficina ou o endereço cadastrado. O Trama não chama uma API de rotas nem carrega o Google Maps dentro da página.
 
