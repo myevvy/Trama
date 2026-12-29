@@ -59,13 +59,12 @@ export default function WorkshopCard({
           <WorkshopMap
             title={workshop.nomeAtelie}
             destination={mapDestination}
-            origin={origin}
           />
         </Suspense>
       )}
 
       <div className="workshop-card-content">
-        <div className="workshop-card-heading">
+        <div className={`workshop-card-heading${workshop.destaque ? " is-featured" : ""}`}>
           <h3>{workshop.nomeAtelie}</h3>
           {workshop.destaque && <span className="featured-label">Em destaque</span>}
         </div>
@@ -96,7 +95,7 @@ export default function WorkshopCard({
             rel="noopener noreferrer"
             aria-label={`Ver rota para ${workshop.nomeAtelie} no Google Maps (abre em nova aba)`}
           >
-            Rota no Google Maps <ArrowUpRight size={14} aria-hidden="true" />
+            Abrir rota <ArrowUpRight size={14} aria-hidden="true" />
           </a>
           {websiteUrl && (
             <a
@@ -106,8 +105,11 @@ export default function WorkshopCard({
               rel="noopener noreferrer"
               aria-label={`Visitar o site de ${workshop.nomeAtelie} (abre em nova aba)`}
             >
-              Site <ArrowUpRight size={14} aria-hidden="true" />
+              Site do ateliê <ArrowUpRight size={14} aria-hidden="true" />
             </a>
+          )}
+          {!websiteUrl && (
+            <span className="website-unavailable">Site não informado</span>
           )}
         </div>
         {distanceKm !== null && (
