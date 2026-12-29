@@ -17,18 +17,31 @@ const photos = [
   { src: needleworkPhoto, alt: "Mãos criando uma peça artesanal com agulhas" },
 ];
 
-export default function HomeCarousel() {
+interface HomeCarouselProps {
+  reducedMotion: boolean;
+  readingMode: boolean;
+}
+
+export default function HomeCarousel({ reducedMotion, readingMode }: HomeCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
 
   useEffect(() => {
+    if (reducedMotion || readingMode || paused) return;
+
     const timer = window.setInterval(() => {
       setActiveIndex((index) => (index + 1) % photos.length);
     }, 5000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [paused, readingMode, reducedMotion]);
 
   return (
-    <div className="home-carousel" role="region" aria-label="Fotos de artesanato">
+    <div
+      className="home-carousel"
+      role="region"
+      aria-label="Fotos de artesanato"
+      aria-live="off"
+    >
       <div className="home-carousel-frame">
         <img
           key={photos[activeIndex].src}
@@ -37,6 +50,16 @@ export default function HomeCarousel() {
           alt={photos[activeIndex].alt}
         />
       </div>
+      {!reducedMotion && (
+        <button
+          className="button button-text carousel-toggle"
+          type="button"
+          aria-pressed={paused}
+          onClick={() => setPaused((current) => !current)}
+        >
+          {paused ? "Retomar troca automática das fotos" : "Pausar troca automática das fotos"}
+        </button>
+      )}
     </div>
   );
 }

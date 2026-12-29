@@ -13,12 +13,12 @@ import {
   Search,
   Scissors,
 } from "lucide-react";
-import { useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import { categories, getCategoryLabel, type CategoryId } from "./data/categories";
 import woodworkingPhoto from "./assets/austin-ramsey-rbi4q0-b-8g-unsplash.webp";
 import workshopData from "./data/oficinas.json";
 import HomeCarousel from "./components/HomeCarousel";
-import Header from "./components/Header";
+import Header, { type FontScale } from "./components/Header";
 import Quiz from "./components/Quiz";
 import WorkshopCard from "./components/WorkshopCard";
 import { CepNotFoundError, formatCep, lookupCepCoordinates, validateCep } from "./lib/cep";
@@ -48,6 +48,12 @@ function getSharedResult(): CategoryId | null {
 }
 
 export default function App() {
+  const [fontScale, setFontScale] = useState<FontScale>("normal");
+  const [highContrast, setHighContrast] = useState(false);
+  const [readingMode, setReadingMode] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
   const [selectedCategory, setSelectedCategory] = useState<WorkshopCategoryFilter>("all");
   const [nameQuery, setNameQuery] = useState("");
   const [cep, setCep] = useState("");
@@ -60,6 +66,14 @@ export default function App() {
   const [cepMessage, setCepMessage] = useState("");
   const [cepInvalid, setCepInvalid] = useState(false);
   const locationController = useRef<AbortController | null>(null);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.fontScale = fontScale;
+    root.dataset.highContrast = String(highContrast);
+    root.dataset.readingMode = String(readingMode);
+    root.dataset.reducedMotion = String(reducedMotion);
+  }, [fontScale, highContrast, readingMode, reducedMotion]);
 
   const activeWorkshopCategories = useMemo(
     () => [...new Set(workshops.filter(({ ativo }) => ativo).map(({ categoria }) => categoria))],
@@ -154,7 +168,16 @@ export default function App() {
 
   return (
     <>
-      <Header />
+      <Header
+        fontScale={fontScale}
+        onFontScaleChange={setFontScale}
+        highContrast={highContrast}
+        onHighContrastChange={setHighContrast}
+        readingMode={readingMode}
+        onReadingModeChange={setReadingMode}
+        reducedMotion={reducedMotion}
+        onReducedMotionChange={setReducedMotion}
+      />
       <main id="conteudo">
         <section className="hero-section" id="inicio" aria-labelledby="hero-title">
           <div className="page-shell hero-grid">
@@ -172,7 +195,7 @@ export default function App() {
                 <a className="button button-outline" href="#quiz">Fazer o quiz</a>
               </div>
             </div>
-            <HomeCarousel />
+            <HomeCarousel reducedMotion={reducedMotion} readingMode={readingMode} />
           </div>
           <a className="scroll-cue" href="#buscar" aria-label="Ir para a busca de oficinas">
             <ArrowDown size={16} aria-hidden="true" />

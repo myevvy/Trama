@@ -1,5 +1,19 @@
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import VLibrasLoader from "./VLibrasLoader";
+
+export type FontScale = "normal" | "large" | "larger";
+
+interface HeaderProps {
+  fontScale: FontScale;
+  onFontScaleChange: (scale: FontScale) => void;
+  highContrast: boolean;
+  onHighContrastChange: (enabled: boolean) => void;
+  readingMode: boolean;
+  onReadingModeChange: (enabled: boolean) => void;
+  reducedMotion: boolean;
+  onReducedMotionChange: (enabled: boolean) => void;
+}
 
 const links = [
   { id: "inicio", label: "Início" },
@@ -8,9 +22,20 @@ const links = [
   { id: "quiz", label: "Fazer o quiz" },
 ];
 
-export default function Header() {
+export default function Header({
+  fontScale,
+  onFontScaleChange,
+  highContrast,
+  onHighContrastChange,
+  readingMode,
+  onReadingModeChange,
+  reducedMotion,
+  onReducedMotionChange,
+}: HeaderProps) {
   const [activeSection, setActiveSection] = useState("inicio");
   const [menuOpen, setMenuOpen] = useState(false);
+  const [accessibilityOpen, setAccessibilityOpen] = useState(false);
+  const accessibilityButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const sections = links
@@ -32,8 +57,23 @@ export default function Header() {
     return () => observer.disconnect();
   }, []);
 
+  useEffect(() => {
+    if (!accessibilityOpen) return;
+
+    function closeOnEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setAccessibilityOpen(false);
+        accessibilityButtonRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, [accessibilityOpen]);
+
   function closeMenu() {
     setMenuOpen(false);
+    setAccessibilityOpen(false);
   }
 
   return (
@@ -77,9 +117,80 @@ export default function Header() {
               {label}
             </a>
           ))}
+          <button
+            ref={accessibilityButtonRef}
+            className="button button-outline accessibility-toggle"
+            type="button"
+            aria-expanded={accessibilityOpen}
+            aria-controls="accessibility-panel"
+            onClick={() => setAccessibilityOpen((open) => !open)}
+          >
+            Acessibilidade
+          </button>
           <a className="button button-primary header-cta" href="#buscar" onClick={closeMenu}>
             Encontrar oficina
           </a>
+          <div
+            className="accessibility-panel"
+            id="accessibility-panel"
+            role="region"
+            aria-label="Opções de acessibilidade"
+            hidden={!accessibilityOpen}
+          >
+            <p className="eyebrow">Personalize a visualização</p>
+            <fieldset className="accessibility-font-controls">
+              <legend>Tamanho do texto</legend>
+              <button
+                type="button"
+                aria-label="Diminuir tamanho do texto"
+                disabled={fontScale === "normal"}
+                onClick={() => onFontScaleChange(fontScale === "larger" ? "large" : "normal")}
+              >
+                A−
+              </button>
+              <button
+                type="button"
+                aria-label="Restaurar tamanho padrão do texto"
+                aria-pressed={fontScale === "normal"}
+                onClick={() => onFontScaleChange("normal")}
+              >
+                A
+              </button>
+              <button
+                type="button"
+                aria-label="Aumentar tamanho do texto"
+                disabled={fontScale === "larger"}
+                onClick={() => onFontScaleChange(fontScale === "normal" ? "large" : "larger")}
+              >
+                A+
+              </button>
+            </fieldset>
+            <label className="accessibility-switch">
+              <input
+                type="checkbox"
+                checked={highContrast}
+                onChange={(event) => onHighContrastChange(event.target.checked)}
+              />
+              Alto contraste
+            </label>
+            <label className="accessibility-switch">
+              <input
+                type="checkbox"
+                checked={readingMode}
+                onChange={(event) => onReadingModeChange(event.target.checked)}
+              />
+              Modo leitura (menos elementos visuais)
+            </label>
+            <label className="accessibility-switch">
+              <input
+                type="checkbox"
+                checked={reducedMotion}
+                onChange={(event) => onReducedMotionChange(event.target.checked)}
+              />
+              Reduzir movimento
+            </label>
+            <VLibrasLoader />
+          </div>
         </nav>
       </div>
     </header>
