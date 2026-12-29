@@ -49,10 +49,33 @@ describe("CEP helpers", () => {
       isOutsideCoverage: false,
     });
     expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(fetcher.mock.calls[0][0]).toBe("/api/cep");
+    expect(JSON.parse(String(fetcher.mock.calls[0][1]?.body))).toEqual({ cep: "01310100" });
     const locationUrl = new URL(String(fetcher.mock.calls[1][0]));
     expect(locationUrl.searchParams.get("street")).toBe("Avenida Paulista");
     expect(locationUrl.searchParams.get("city")).toBe("São Paulo");
     expect(locationUrl.searchParams.get("postalcode")).toBe("01310100");
+  });
+
+  it("treats a CEP not found by the API as a missing CEP", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      new Response(JSON.stringify({ error: "CEP_NOT_FOUND" }), { status: 404 }),
+    );
+
+    await expect(lookupCepCoordinates("01310100", fetcher)).rejects.toThrow(
+      "Não encontramos esse CEP.",
+    );
+    expect(fetcher).toHaveBeenCalledTimes(1);
+  });
+
+  it("does not mistake a missing API route for a missing CEP", async () => {
+    const fetcher = vi.fn<typeof fetch>().mockResolvedValueOnce(
+      new Response("Not Found", { status: 404 }),
+    );
+
+    await expect(lookupCepCoordinates("01310100", fetcher)).rejects.toThrow(
+      "O serviço de CEP está indisponível.",
+    );
   });
 
   it("reports a missing map location without treating a ViaCEP result as an invalid CEP", async () => {

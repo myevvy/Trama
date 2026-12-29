@@ -6,6 +6,7 @@ on:
     paths:
       - "frontend/package*.json"
       - "backend/package*.json"
+      - "api/package*.json"
       - ".github/workflows/security-audit.yml"
   schedule:
     # Roda toda segunda-feira às 09:00 no horário de Brasília (12:00 UTC)
@@ -52,4 +53,23 @@ jobs:
 
       - name: Rodar npm audit no backend
         if: hashFiles('backend/package-lock.json') != ''
+        run: npm audit --audit-level=high
+
+  audit-api:
+    name: npm audit (Azure Functions API)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: api
+    steps:
+      - name: Checkout código
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Rodar npm audit na API
         run: npm audit --audit-level=high
